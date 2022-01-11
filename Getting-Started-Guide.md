@@ -274,20 +274,20 @@ public void listFirstTenItems() {
 ### Retrieve all the items in the Inbox by groups of 50 items
 
 ```Java
-public void pageThroughEntireInbox() {
-	ItemView view = new ItemView(50);
-	FindItemsResults<Item> findResults;
+public void pageThroughEntireInbox() throws Exception {
+    final int pageSize = 50;
+    ItemView view = new ItemView(pageSize);
+    FindItemsResults<Item> findResults;
 
-	do {
-		findResults = service.findItems(WellKnownFolderName.Inbox, view);
+    do {
+        findResults = service.findItems(WellKnownFolderName.Inbox, view);
 
-		for(Item item : findResults.getItems())
-		{
-			// Do something with the item.
-		}
+        for (Item item : findResults.getItems()) {
+            // Do something with the item.
+        }
 
-		view.Offset += 50;
-    } while (findResults.MoreAvailable);
+        view.setOffset(view.getOffset() + pageSize);
+    } while (findResults.isMoreAvailable());
 }
 ```
 
