@@ -6,7 +6,7 @@
 
 **FAQ**
 * [[HowTo: Build ews-java-api|Building-EWS-JAVA-API]]
-* [[HowTo: Trace-Messages|HowTo:-Trace-Messages]]
+* [[HowTo: Trace-Messages|HowTo---Trace-Messages]]
 * [[HowTo: Customize the ExchangeService|Custom Exchange services]]
 
 **Misc**
